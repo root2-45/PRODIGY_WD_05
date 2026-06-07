@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherWise | Beautiful Weather App</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="animated-bg" id="animatedBg"></div>
+    
+    <div class="app-container">
+        <!-- Sidebar with recommendations -->
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🌤️</div>
+                <h2>WeatherWise</h2>
+            </div>
+            
+            <div class="search-section">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="cityInput" placeholder="Search any city..." autocomplete="off">
+                    <button id="searchBtn" onclick="getWeatherByCity()">Go</button>
+                </div>
+            </div>
+            
+            <div class="recommended-places">
+                <h3>✨ Recommended Places</h3>
+                <div class="places-list">
+                    <div class="place-item" onclick="searchRecommended('Tokyo')">
+                        <span class="place-emoji">🗼</span>
+                        <span>Tokyo, Japan</span>
+                        <span class="temp-badge" id="tempTokyo">--</span>
+                    </div>
+                    <div class="place-item" onclick="searchRecommended('Paris')">
+                        <span class="place-emoji">🗼</span>
+                        <span>Paris, France</span>
+                        <span class="temp-badge" id="tempParis">--</span>
+                    </div>
+                    <div class="place-item" onclick="searchRecommended('New York')">
+                        <span class="place-emoji">🗽</span>
+                        <span>New York, USA</span>
+                        <span class="temp-badge" id="tempNY">--</span>
+                    </div>
+                    <div class="place-item" onclick="searchRecommended('Sydney')">
+                        <span class="place-emoji">🏄</span>
+                        <span>Sydney, Australia</span>
+                        <span class="temp-badge" id="tempSydney">--</span>
+                    </div>
+                    <div class="place-item" onclick="searchRecommended('Mumbai')">
+                        <span class="place-emoji">🏛️</span>
+                        <span>Mumbai, India</span>
+                        <span class="temp-badge" id="tempMumbai">--</span>
+                    </div>
+                    <div class="place-item" onclick="searchRecommended('London')">
+                        <span class="place-emoji">🇬🇧</span>
+                        <span>London, UK</span>
+                        <span class="temp-badge" id="tempLondon">--</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="location-btn" onclick="getWeatherByLocation()">
+                <span>📍</span> Use My Current Location
+            </button>
+        </div>
+        
+        <!-- Main Weather Display -->
+        <div class="main-weather" id="mainWeather">
+            <div class="weather-status" id="weatherStatus">
+                <div class="loading-screen" id="loadingScreen">
+                    <div class="weather-loader"></div>
+                    <p>Analyzing weather patterns...</p>
+                </div>
+                
+                <div class="weather-content" id="weatherContent" style="display: none;">
+                    <div class="location-time">
+                        <h1 id="cityName">--</h1>
+                        <p id="dateTime">--</p>
+                    </div>
+                    
+                    <div class="weather-animation" id="weatherAnimation">
+                        <!-- Dynamic weather animation -->
+                    </div>
+                    
+                    <div class="temp-section">
+                        <div class="main-temp">
+                            <span id="temperature">--</span>
+                            <span class="temp-unit">°C</span>
+                        </div>
+                        <div class="feels-like" id="feelsLike">Feels like --°C</div>
+                        <div class="weather-condition" id="condition">--</div>
+                    </div>
+                    
+                    <div class="weather-details">
+                        <div class="detail">
+                            <div class="detail-icon">💧</div>
+                            <div class="detail-info">
+                                <span class="detail-label">Humidity</span>
+                                <span class="detail-value" id="humidity">--%</span>
+                            </div>
+                        </div>
+                        <div class="detail">
+                            <div class="detail-icon">💨</div>
+                            <div class="detail-info">
+                                <span class="detail-label">Wind Speed</span>
+                                <span class="detail-value" id="wind">-- km/h</span>
+                            </div>
+                        </div>
+                        <div class="detail">
+                            <div class="detail-icon">☁️</div>
+                            <div class="detail-info">
+                                <span class="detail-label">Cloud Cover</span>
+                                <span class="detail-value" id="clouds">--%</span>
+                            </div>
+                        </div>
+                        <div class="detail">
+                            <div class="detail-icon">🎯</div>
+                            <div class="detail-info">
+                                <span class="detail-label">Pressure</span>
+                                <span class="detail-value" id="pressure">-- hPa</span>
+                            </div>
+                        </div>
+                        <div class="detail">
+                            <div class="detail-icon">👁️</div>
+                            <div class="detail-info">
+                                <span class="detail-label">Visibility</span>
+                                <span class="detail-value" id="visibility">-- km</span>
+                            </div>
+                        </div>
+                        <div class="detail">
+                            <div class="detail-icon">🌡️</div>
+                            <div class="detail-info">
+                                <span class="detail-label">UV Index</span>
+                                <span class="detail-value" id="uvIndex">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="error-toast" id="errorToast">
+        <span>⚠️</span>
+        <span id="errorMessage"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
