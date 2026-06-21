@@ -59,7 +59,6 @@ Duration: June 2026
 
 👩‍💻 Author
 Rutuja Shivaji Shingote
-📧 rutujashingote5@gmail.com
 🌐 GitHub
 🔗 LinkedIn
 
